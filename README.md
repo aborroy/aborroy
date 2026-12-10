@@ -9,7 +9,7 @@ I build AI-powered tools, semantic search pipelines, containerized architectures
 - **AI & RAG Pipelines**: Semantic search, retrieval-augmented generation, and LLM integration with Spring AI, vector databases, and embedding models
 - **MCP Servers & Agents**: Building Model Context Protocol servers for AI-powered workflows
 - **Docker & Cloud-Native**: Containerized architectures, Kubernetes deployments, and developer tooling — [Docker Captain](https://www.docker.com/captains/) since 2020
-- **Open Source**: 143+ public repositories, transform engines, search integrations, and developer utilities
+- **Open Source**: 146+ public repositories, transform engines, search integrations, and developer utilities
 - **Teaching**: Cryptography and cybersecurity lecturer — Enigma machine implementation, CTF challenges, and hands-on workshops ([enigma-python](https://github.com/angelborroy/enigma-python))
 
 ## Featured Projects
@@ -18,7 +18,7 @@ I build AI-powered tools, semantic search pipelines, containerized architectures
 - **[spring-ai-summarizer](https://github.com/aborroy/spring-ai-summarizer)** ⭐4 - Tutorial to create a summarizer endpoint with Spring AI and Docker Model Runner
 - **[simple-alfresco-agent-mesh](https://github.com/aborroy/simple-alfresco-agent-mesh)** ⭐4 - Simple Alfresco MCP Server that routes prompts to specialized MCP servers 
 - **[alf-tengine-ocr](https://github.com/aborroy/alf-tengine-ocr)** ⭐29 - Alfresco Transformer For ACS 70+ from PDF to OCRd PDF
-- **[alfresco-ubuntu-installer](https://github.com/aborroy/alfresco-ubuntu-installer)** ⭐37 - Collection of scripts to install Alfresco Community in Ubuntu
+- **[alfresco-ubuntu-installer](https://github.com/aborroy/alfresco-ubuntu-installer)** ⭐38 - Collection of scripts to install Alfresco Community in Ubuntu
 
 ## Talks & Writing
 
@@ -48,12 +48,12 @@ I build AI-powered tools, semantic search pipelines, containerized architectures
 
 ### Docker & Kubernetes
 
-- **[alfresco-ubuntu-installer](https://github.com/aborroy/alfresco-ubuntu-installer)** ⭐37 `Shell` - Collection of scripts to install Alfresco Community in Ubuntu
+- **[alfresco-ubuntu-installer](https://github.com/aborroy/alfresco-ubuntu-installer)** ⭐38 `Shell` - Collection of scripts to install Alfresco Community in Ubuntu
 - **[llama2-docker-multiarch](https://github.com/aborroy/llama2-docker-multiarch)** ⭐17 `Dockerfile` - Llama 2 Docker Image supporting AMD64 and ARCH64 architectures
 - **[alfresco-installer](https://github.com/aborroy/alfresco-installer)** ⭐17 `Dockerfile` - Docker Image to use the Alfresco Docker Installer project
 - **[alfresco-dockerx-builder](https://github.com/aborroy/alfresco-dockerx-builder)** ⭐13 `Dockerfile` - Sample script to build Alfresco Docker Images for ARM64 (Apple Silicon)
 - **[alfresco-identity-service-to-keycloak](https://github.com/aborroy/alfresco-identity-service-to-keycloak)** ⭐10 - Sample Docker Compose templates to help moving from Alfresco Identity Service to Keycloak
-  *...and 38 more repositories in this category*
+  *...and 40 more repositories in this category*
 
 ### Search (Solr / OpenSearch)
 
@@ -70,7 +70,7 @@ I build AI-powered tools, semantic search pipelines, containerized architectures
 - **[alfresco-go-cli](https://github.com/aborroy/alfresco-go-cli)** ⭐8 `Go` - A Command Line Interface for ACS implemented in GO.
 - **[alfresco-script-root-object](https://github.com/aborroy/alfresco-script-root-object)** ⭐7 `Java` - New JavaScript Root Objects for Alfresco Repo
 - **[cmis-associations-alfresco](https://github.com/aborroy/cmis-associations-alfresco)** ⭐7 `Java` - Alfresco CMIS Relationships (associations)
-- **[acs-transform-cluster](https://github.com/aborroy/acs-transform-cluster)** ⭐6 - Sample deployment to scale up Alfresco Transform Service (both Enterprise and Community versions)
+- **[alfresco-markdown-rendition](https://github.com/aborroy/alfresco-markdown-rendition)** ⭐6 `Java` - Create a Markdown rendition for every document in Alfresco Repository
   *...and 30 more repositories in this category*
 
 ### Other Projects
@@ -78,22 +78,22 @@ I build AI-powered tools, semantic search pipelines, containerized architectures
 - **[mnt-22668](https://github.com/aborroy/mnt-22668)** ⭐3 `Java` - Patch MNT-22668 for ACS 7.2
 - **[aborroy](https://github.com/aborroy/aborroy)** ⭐2 `Python` - About me
 - **[nuxeo-deployment](https://github.com/aborroy/nuxeo-deployment)** ⭐2 `HTML` - Nuxeo LTS deployment built from source code.
+- **[permission-sync-probes](https://github.com/aborroy/permission-sync-probes)**  `Shell` - Probes that find who can read a document and what was deleted in Nextcloud and XWiki, for an outside index
 - **[backup-tm](https://github.com/aborroy/backup-tm)**  `Shell` - A lightweight incremental backup for macOS using rsync controlled from a menu bar icon
-- **[ghc-2021](https://github.com/aborroy/ghc-2021)**  `Java` - No description available
-  *...and 6 more repositories in this category*
+  *...and 7 more repositories in this category*
 
 ## Recent Activity
 
+- **[acs-transform-cluster](https://github.com/aborroy/acs-transform-cluster)** - Sample deployment to scale up Alfresco Transform Service (both Enterprise and Co... *(Updated: 2026-12-05)*
+- **[search-services-replication](https://github.com/aborroy/search-services-replication)** - Alfresco Community with SOLR Replication in Master/Slave configuration *(Updated: 2026-12-05)*
+- **[alfresco-community-upgrade](https://github.com/aborroy/alfresco-community-upgrade)** - Rehearse Alfresco Community upgrades to 26.2 on Docker: test harness, upgrade pa... *(Updated: 2026-12-03)*
+- **[permission-sync-probes](https://github.com/aborroy/permission-sync-probes)** - Probes that find who can read a document and what was deleted in Nextcloud and X... *(Updated: 2026-12-01)*
+- **[ttl-184-demos](https://github.com/aborroy/ttl-184-demos)** - Scripts and Docker Compose files for the Tech Talk Live #184 demos *(Updated: 2026-11-26)*
+- **[alfresco-ubuntu-installer](https://github.com/aborroy/alfresco-ubuntu-installer)** - Collection of scripts to install Alfresco Community in Ubuntu *(Updated: 2026-11-15)*
+- **[docker-init-with-templates](https://github.com/aborroy/docker-init-with-templates)** - Sample implementation of generic templates for the Docker Init command. *(Updated: 2026-11-08)*
+- **[aborroy](https://github.com/aborroy/aborroy)** - About me *(Updated: 2026-11-02)*
 - **[alfresco-outlook-attachments](https://github.com/aborroy/alfresco-outlook-attachments)** - Alfresco Repository add-on that extracts attachments from an Email when uploadin... *(Updated: 2026-10-28)*
-- **[aborroy](https://github.com/aborroy/aborroy)** - About me *(Updated: 2026-10-26)*
 - **[aiup-alfresco](https://github.com/aborroy/aiup-alfresco)** - A Claude Code plugin that packages Alfresco extension development as slash comma... *(Updated: 2026-10-26)*
-- **[alfresco-ai-framework](https://github.com/aborroy/alfresco-ai-framework)** - Sample application to apply Spring AI services to Alfresco Repository *(Updated: 2026-10-22)*
-- **[alfresco-script-root-object](https://github.com/aborroy/alfresco-script-root-object)** - New JavaScript Root Objects for Alfresco Repo *(Updated: 2026-10-09)*
-- **[nuxeo-deployment](https://github.com/aborroy/nuxeo-deployment)** - Nuxeo LTS deployment built from source code. *(Updated: 2026-10-07)*
-- **[spring-ai-summarizer](https://github.com/aborroy/spring-ai-summarizer)** - Tutorial to create a summarizer endpoint with Spring AI and Docker Model Runner *(Updated: 2026-10-02)*
-- **[acs-transform-cluster](https://github.com/aborroy/acs-transform-cluster)** - Sample deployment to scale up Alfresco Transform Service (both Enterprise and Co... *(Updated: 2026-10-01)*
-- **[alfresco-search-community-deployments](https://github.com/aborroy/alfresco-search-community-deployments)** - Reference Docker Compose deployments of the Alfresco Community 26.2 stack with A... *(Updated: 2026-09-23)*
-- **[alfresco-transform-extras](https://github.com/aborroy/alfresco-transform-extras)** - Additional Alfresco Transform Engines not included in the official AIO image *(Updated: 2026-09-16)*
 
 ## Technologies & Tools
 
@@ -113,6 +113,6 @@ More of my work lives at [angelborroy](https://github.com/angelborroy) and [ange
 
 ---
 
-*Last updated: 2026-11-02 15:10 UTC*
+*Last updated: 2026-12-10 08:11 UTC*
 
 <!-- This README is automatically updated by GitHub Actions -->
