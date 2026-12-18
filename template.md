@@ -1,11 +1,17 @@
 {% set s = config.personal_info.social %}
-<h1 align="center">{{ config.personal_info.name }}</h1>
-
-<p align="center"><b>{{ config.personal_info.title }}</b><br>{{ config.personal_info.location }}</p>
+{% macro pic(path, alt, width="100%") -%}
+<picture><source media="(prefers-color-scheme: dark)" srcset="{{ path }}-dark.svg"><img src="{{ path }}-light.svg" alt="{{ alt }}" width="{{ width }}"></picture>
+{%- endmacro %}
+{% macro cards(repos) -%}
+<p>
+{% for r in repos %}
+<a href="{{ r.html_url }}">{{ pic(r.card, r.name ~ ": " ~ r.description, "49%") }}</a>
+{% endfor %}
+</p>
+{%- endmacro %}
+<p align="center">{{ pic(figures.header, config.personal_info.name ~ ", " ~ config.personal_info.title) }}</p>
 
 <p align="center">
-  <a href="https://www.docker.com/captains/"><img src="https://img.shields.io/badge/Docker-Captain-2496ED?logo=docker&logoColor=white" alt="Docker Captain"></a>
-  <a href="https://github.com/AlfrescoLabs"><img src="https://img.shields.io/badge/AlfrescoLabs-maintainer-0B9444?logo=github" alt="AlfrescoLabs"></a>
   <a href="https://www.youtube.com/@{{ s.youtube }}"><img src="https://img.shields.io/badge/YouTube-@{{ s.youtube }}-FF0000?logo=youtube&logoColor=white" alt="YouTube"></a>
   <a href="https://www.linkedin.com/in/{{ s.linkedin }}"><img src="https://img.shields.io/badge/LinkedIn-{{ s.linkedin }}-0A66C2?logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://{{ s.mastodon }}"><img src="https://img.shields.io/badge/Mastodon-@angelborroy-6364FF?logo=mastodon&logoColor=white" alt="Mastodon"></a>
@@ -13,64 +19,50 @@
   <a href="https://x.com/{{ s.twitter }}"><img src="https://img.shields.io/badge/X-@{{ s.twitter }}-000000?logo=x&logoColor=white" alt="X"></a>
 </p>
 
-I am a Developer Evangelist at [Hyland](https://www.hyland.com). I work on Alfresco Community Edition and Hyland OpenArch. I write open source tools for content management, search and RAG. I also teach cryptography and cybersecurity at [Universidad San Jorge](https://usj.es) in Zaragoza.
+I am a Developer Evangelist at [Hyland](https://www.hyland.com) and a [Docker Captain](https://www.docker.com/captains/). I work on Alfresco Community Edition and Hyland OpenArch. I write open source tools for content management, search and RAG. I also teach cryptography and cybersecurity at [Universidad San Jorge](https://usj.es) in Zaragoza.
 
-Most of my work is not in this account. It is in the [Alfresco](https://github.com/Alfresco) and [AlfrescoLabs](https://github.com/AlfrescoLabs) organizations. This page shows all of it.
+Most of my code is not in this account. It is in the [Alfresco](https://github.com/Alfresco) and [AlfrescoLabs](https://github.com/AlfrescoLabs) organizations. This page brings it together.
 
-## At a glance
+{% if figures.weekly %}
+{{ pic(figures.weekly, weeks_total ~ " contributions in the last 12 months") }}
 
-| Where | Commits | Pull requests | Notes |
-| --- | ---: | ---: | --- |
-{% for org in orgs %}
-| [{{ org.title }}](https://github.com/{{ org.login }}) | {{ org.stats.commits if org.stats.commits is not none else "-" }} | {{ org.stats.prs if org.stats.prs is not none else "-" }}{% if org.stats.prs_merged %} ({{ org.stats.prs_merged }} merged){% endif %} | {{ org.summary }} |
-{% endfor %}
-| [{{ config.personal_info.name }}](https://github.com/aborroy) (this account) | | | {{ total_repos }} public repositories, {{ own_stars }} stars |
-{% for account in other_accounts %}
-| [{{ account.login }}](https://github.com/{{ account.login }}) | | | {{ account.public_repos }} public repositories. {{ account.summary }} |
-{% endfor %}
+{% endif %}
+{% if figures.releases %}
+{{ pic(figures.releases, "Releases " ~ release_period ~ ": " ~ release_rows|map("first")|join(", ")) }}
 
-<sub>Commits on default branches, counted by GitHub search. Pull requests include open ones.</sub>
+{% endif %}
+{{ pic(figures.split, "Commits: Alfresco " ~ org_by_login.Alfresco.stats.commits ~ ", AlfrescoLabs " ~ org_by_login.AlfrescoLabs.stats.commits ~ ", " ~ config.personal_info.name ~ " " ~ own_commits) }}
 
 {% for org in orgs if org.section is not false %}
 ## <img src="https://github.com/{{ org.login }}.png" width="24" alt=""> {{ org.title }}
 
-{{ org.summary }}
+{{ org.summary }} {% if org.stats.prs %}{{ org.stats.prs }} pull requests, {{ org.stats.prs_merged }} merged.{% endif %}
 
-| Project | Role | My commits | Stars | Last push |
-| --- | --- | ---: | ---: | --- |
-{% for r in org.repos %}
-| [{{ r.name }}]({{ r.html_url }}){% if r.note %}<br><sub>{{ r.note }}</sub>{% endif %} | {{ r.role }} | {{ r.commits if r.commits is not none else "-" }} | {{ r.stars }} | {{ r.pushed_at }} |
-{% endfor %}
+{{ cards(org.repos) }}
 
 {% endfor %}
+{% for org in orgs if org.section is false %}
+I also send documentation pull requests to [{{ org.repos[0].full_name }}]({{ org.repos[0].html_url }}) ({{ org.stats.prs }} so far).
+{% endfor %}
+
 ## Featured projects in this account
 
-| Project | Stars | What it does |
-| --- | ---: | --- |
-{% for r in featured %}
-| [{{ r.name }}]({{ r.html_url }}) | {{ r.stars }} | {{ r.description }} |
+{{ cards(featured) }}
+
+## Teaching and older work
+
+{% for account in other_accounts %}
+**[{{ account.login }}](https://github.com/{{ account.login }})**: {{ account.summary }}
+
+{% if account.style == "list" %}
+{% for r in account.repos %}
+- [{{ r.name }}]({{ r.html_url }}): {{ r.description }}
 {% endfor %}
-
-## Last {{ activity_days }} days
-
-{% if releases %}
-**Releases**
-
-{% for rel in releases %}
-- [{{ rel.repo }} {{ rel.tag }}]({{ rel.url }}) ({{ rel.date }})
-{% endfor %}
-
+{% else %}
+{{ cards(account.repos) }}
 {% endif %}
-{% if active %}
-**Active repositories**
 
-| Repository | Public events | Last activity |
-| --- | ---: | --- |
-{% for r in active %}
-| [{{ r.name }}](https://github.com/{{ r.name }}) | {{ r.events }} | {{ r.last }} |
 {% endfor %}
-
-{% endif %}
 ## Writing and videos
 
 - [Hyland OpenArch group](https://community.hyland.com/group/26-hyland-openarch) on Hyland Community: blog posts about each release
@@ -78,33 +70,20 @@ Most of my work is not in this account. It is in the [Alfresco](https://github.c
 - [YouTube @{{ s.youtube }}](https://www.youtube.com/@{{ s.youtube }}): demos, tutorials and Tech Talk Live sessions
 - [Programming and So]({{ config.personal_info.website }}): personal blog
 
-## Teaching and older work
-
-{% for account in other_accounts %}
-**[{{ account.login }}](https://github.com/{{ account.login }})**: {{ account.summary }}
-
-{% for r in account.repos %}
-- [{{ r.name }}]({{ r.html_url }}){% if r.language %} `{{ r.language }}`{% endif %}: {{ r.description }}
-{% endfor %}
-
-{% endfor %}
-## All repositories in this account
+## All {{ total_repos }} repositories in this account
 
 {% for key, category in categories.items() %}
 <details>
 <summary><b>{{ category.title }}</b> ({{ category.repos|length }})</summary>
+<br>
 
-| Project | Stars | Language | What it does |
-| --- | ---: | --- | --- |
 {% for r in category.repos %}
-| [{{ r.name }}]({{ r.html_url }}) | {{ r.stars }} | {{ r.language }} | {{ r.description }} |
+- [{{ r.name }}]({{ r.html_url }}){% if r.stars %} ({{ r.stars }} stars){% endif %}{% if r.description %}: {{ r.description }}{% endif %}
 {% endfor %}
 
 </details>
 
 {% endfor %}
-## Technologies
+<sub>Technologies: {{ config.technologies | join(', ') }}.</sub>
 
-{{ config.technologies | join(', ') }}
-
-<sub>AlfrescoLabs projects are community projects, not official Hyland products. This page is built every week by a GitHub Action. Last update: {{ last_updated }}.</sub>
+<sub>Commits count the default branch of each repository. AlfrescoLabs projects are community projects, not official Hyland products. A GitHub Action builds this page every week. Last update: {{ last_updated }}.</sub>

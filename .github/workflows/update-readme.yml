@@ -11,6 +11,7 @@ on:
       - 'template.md'
       - 'config.json'
       - 'update_readme.py'
+      - 'svg.py'
 
 jobs:
   update-readme:
@@ -42,10 +43,10 @@ jobs:
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add README.md
+        git add README.md assets
         if git diff --staged --quiet; then
           echo "No changes to commit"
         else
-          git commit -m "Auto-update README with latest repositories"
+          git commit -m "Auto-update README and figures"
           git push
         fi

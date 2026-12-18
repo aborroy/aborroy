@@ -18,12 +18,31 @@
       "title": "Alfresco",
       "summary": "Alfresco Community Edition: deployment tools, search, security and core fixes.",
       "repos": [
-        {"repo": "Alfresco/alfresco-docker-installer", "role": "Author and maintainer"},
-        {"repo": "Alfresco/SearchServices", "role": "Contributor"},
-        {"repo": "Alfresco/alfresco-ssl-generator", "role": "Author and maintainer"},
-        {"repo": "Alfresco/alfresco-community-repo", "role": "Contributor"},
-        {"repo": "Alfresco/acs-packaging", "role": "Contributor"},
-        {"repo": "Alfresco/docs-alfresco", "role": "Contributor"}
+        {
+          "repo": "Alfresco/alfresco-docker-installer",
+          "role": "Author and maintainer"
+        },
+        {
+          "repo": "Alfresco/SearchServices",
+          "role": "Contributor"
+        },
+        {
+          "repo": "Alfresco/alfresco-ssl-generator",
+          "role": "Author and maintainer"
+        },
+        {
+          "repo": "Alfresco/alfresco-community-repo",
+          "role": "Contributor"
+        },
+        {
+          "repo": "Alfresco/acs-packaging",
+          "role": "Contributor"
+        },
+        {
+          "repo": "Alfresco/docs-alfresco",
+          "role": "Contributor",
+          "description": "Alfresco documentation site (docs.alfresco.com)."
+        }
       ]
     },
     {
@@ -31,16 +50,51 @@
       "title": "AlfrescoLabs",
       "summary": "Community projects for Hyland OpenArch and Alfresco. Not official Hyland products.",
       "repos": [
-        {"repo": "AlfrescoLabs/openarch-cli", "role": "Author", "note": "CLI for OpenArch"},
-        {"repo": "AlfrescoLabs/content-lake-app", "role": "Author", "note": "App for OpenArch"},
-        {"repo": "AlfrescoLabs/content-lake-app-deployment", "role": "Author", "note": "App for OpenArch deployment"},
-        {"repo": "AlfrescoLabs/openarch-docker-extension", "role": "Author", "note": "Docker Extension for OpenArch"},
-        {"repo": "AlfrescoLabs/openarch-benchmark", "role": "Author"},
-        {"repo": "AlfrescoLabs/spring-ai-openarch", "role": "Author"},
-        {"repo": "AlfrescoLabs/awesome-openarch", "role": "Maintainer"},
-        {"repo": "AlfrescoLabs/alfresco-addons-catalog", "role": "Maintainer"},
-        {"repo": "AlfrescoLabs/alfresco-docker-extension", "role": "Author"},
-        {"repo": "AlfrescoLabs/index-checker", "role": "Author"}
+        {
+          "repo": "AlfrescoLabs/openarch-cli",
+          "role": "Author",
+          "note": "CLI for OpenArch"
+        },
+        {
+          "repo": "AlfrescoLabs/content-lake-app",
+          "role": "Author",
+          "note": "App for OpenArch"
+        },
+        {
+          "repo": "AlfrescoLabs/content-lake-app-deployment",
+          "role": "Author",
+          "note": "App for OpenArch deployment"
+        },
+        {
+          "repo": "AlfrescoLabs/openarch-docker-extension",
+          "role": "Author",
+          "note": "Docker Extension for OpenArch"
+        },
+        {
+          "repo": "AlfrescoLabs/openarch-benchmark",
+          "role": "Author"
+        },
+        {
+          "repo": "AlfrescoLabs/spring-ai-openarch",
+          "role": "Author",
+          "description": "Spring AI VectorStore, DocumentRetriever and Spring Boot starter for Hyland OpenArch."
+        },
+        {
+          "repo": "AlfrescoLabs/awesome-openarch",
+          "role": "Maintainer"
+        },
+        {
+          "repo": "AlfrescoLabs/alfresco-addons-catalog",
+          "role": "Maintainer"
+        },
+        {
+          "repo": "AlfrescoLabs/alfresco-docker-extension",
+          "role": "Author"
+        },
+        {
+          "repo": "AlfrescoLabs/index-checker",
+          "role": "Author"
+        }
       ]
     },
     {
@@ -49,7 +103,10 @@
       "summary": "Hyland OpenArch: documentation pull requests.",
       "section": false,
       "repos": [
-        {"repo": "Hyland/OpenArch", "role": "Contributor"}
+        {
+          "repo": "Hyland/OpenArch",
+          "role": "Contributor"
+        }
       ]
     }
   ],
@@ -57,12 +114,24 @@
     {
       "login": "angelborroy",
       "summary": "Teaching material for cryptography and cybersecurity, plus older Alfresco add-ons.",
-      "repos": ["enigma-python", "custom-enigma", "feistel-cipher-python", "merkle-hash-python", "modes-of-operation", "http-tls-laboratory"]
+      "repos": [
+        "enigma-python",
+        "custom-enigma",
+        "feistel-cipher-python",
+        "merkle-hash-python",
+        "modes-of-operation",
+        "http-tls-laboratory"
+      ]
     },
     {
       "login": "angelborroy-ks",
       "summary": "Alfresco add-ons and talk samples from 2014 to 2018.",
-      "repos": ["alfresco-summit-2014", "alfresco-deleted-content-store-cleaner", "ootb-theme-share"]
+      "repos": [
+        "alfresco-summit-2014",
+        "alfresco-deleted-content-store-cleaner",
+        "ootb-theme-share"
+      ],
+      "style": "list"
     }
   ],
   "featured_repos": [
@@ -88,7 +157,8 @@
     "Hyland OpenArch",
     "Cryptography"
   ],
-  "recent_activity_days": 30,
-  "max_recent_repos": 10,
-  "max_repos_per_category": 5
+  "release_repos": [
+    "AlfrescoLabs/openarch-app",
+    "AlfrescoLabs/openarch-docs"
+  ]
 }

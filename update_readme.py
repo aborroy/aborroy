@@ -8,16 +8,20 @@ calls therefore run without a token first and use the token only as a fallback.
 import json
 import os
 import re
+import shutil
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 from dateutil import parser
 from jinja2 import Template
 
+import svg
+
 API = 'https://api.github.com'
 TOKEN = os.environ.get('GITHUB_TOKEN')
 USERNAME = os.environ.get('USERNAME', 'aborroy')
+ASSETS = 'assets'
 
 
 def api_get(path, params=None, anonymous_first=False):
@@ -67,18 +71,22 @@ def user_commits_in_repo(full_name, username):
     return None
 
 
-def repo_info(full_name, username, role='', note=''):
+def repo_info(full_name, username, role='', note='', description=None):
     data = api_get(f'repos/{full_name}')
     if not data or data.get('private'):
         print(f'  skipping {full_name}')
         return None
+    release_dates, latest = get_releases(full_name)
     return {
         'full_name': full_name,
         'name': data['name'],
+        'release_dates': release_dates,
+        'latest_release': latest,
         'html_url': data['html_url'],
-        'description': clean(data.get('description')),
+        'description': description or clean(data.get('description')),
         'stars': data['stargazers_count'],
         'language': data.get('language') or '',
+        'show_release': role.startswith(('Author', 'Maintainer')) or not role,
         'pushed_at': data['pushed_at'][:10],
         'role': role,
         'note': note,
@@ -94,39 +102,29 @@ def org_stats(org, username):
     }
 
 
-def get_activity(username, days):
-    """Repositories and releases from public events in the last N days."""
-    cutoff = datetime.now(timezone.utc) - timedelta(days=days)
-    events = []
-    for page in range(1, 4):
-        data = api_get(f'users/{username}/events/public',
-                       {'per_page': 100, 'page': page}, anonymous_first=True)
-        if not data:
-            break
-        events.extend(data)
+def get_releases(full_name):
+    """Published release dates and the latest tag of a repository."""
+    data = api_get(f'repos/{full_name}/releases', {'per_page': 100}) or []
+    published = [r for r in data if r.get('published_at') and not r.get('draft')]
+    dates = [parser.parse(r['published_at']).date() for r in published]
+    latest = published[0]['tag_name'] if published else None
+    return dates, latest
 
-    repos, releases, seen_releases = {}, [], set()
-    for event in events:
-        created = parser.parse(event['created_at'])
-        if created < cutoff:
-            continue
-        name = event['repo']['name']
-        entry = repos.setdefault(name, {'name': name, 'events': 0, 'last': created})
-        entry['last'] = max(entry['last'], created)
-        entry['events'] += 1
-        if event['type'] == 'ReleaseEvent':
-            release = event['payload'].get('release') or {}
-            key = (name, release.get('tag_name'))
-            if release.get('tag_name') and key not in seen_releases:
-                seen_releases.add(key)
-                releases.append({'repo': name, 'tag': release['tag_name'],
-                                 'url': release.get('html_url', ''),
-                                 'date': created.strftime('%Y-%m-%d')})
 
-    active = sorted(repos.values(), key=lambda r: r['last'], reverse=True)
-    for entry in active:
-        entry['last'] = entry['last'].strftime('%Y-%m-%d')
-    return active, releases
+def get_weekly_contributions(username):
+    """Contribution counts per week for the last 12 months (GraphQL needs a token)."""
+    if not TOKEN:
+        return []
+    query = ('query($login: String!) { user(login: $login) { contributionsCollection { '
+             'contributionCalendar { weeks { firstDay contributionDays { contributionCount } } } } } }')
+    response = requests.post(f'{API}/graphql', json={'query': query, 'variables': {'login': username}},
+                             headers={'Authorization': f'Bearer {TOKEN}'}, timeout=30)
+    if response.status_code != 200 or 'errors' in response.json():
+        print(f'  graphql -> {response.status_code}')
+        return []
+    weeks = response.json()['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+    return [(date.fromisoformat(w['firstDay']), sum(d['contributionCount'] for d in w['contributionDays']))
+            for w in weeks]
 
 
 def categorize_repositories(repos):
@@ -166,10 +164,16 @@ def categorize_repositories(repos):
     return {k: v for k, v in categories.items() if v['repos']}
 
 
+# Disclaimers that the page footer already states once for all projects
+DISCLAIMER = re.compile(r'\s*(AlfrescoLabs project,? )?(not supported by Hyland|not an official Hyland product)\.?',
+                        re.IGNORECASE)
+
+
 def clean(text):
-    """Keep descriptions plain ASCII so the README stays easy to read and edit."""
+    """Plain ASCII descriptions without repeated disclaimers."""
     if not text:
         return ''
+    text = DISCLAIMER.sub('', text).rstrip(' .') + ('.' if text.rstrip().endswith('.') else '')
     replacements = {'—': '-', '–': '-', '‑': '-', '’': "'",
                     '‘': "'", '“': '"', '”': '"', '·': '|',
                     '→': '->'}
@@ -189,28 +193,41 @@ def simplify(repo):
     }
 
 
+def write_figure(name, draw, *args):
+    """Write a light and a dark version of a figure to assets/."""
+    for mode, theme in svg.THEMES.items():
+        with open(os.path.join(ASSETS, f'{name}-{mode}.svg'), 'w') as f:
+            f.write(draw(*args, theme))
+    return f'assets/{name}'
+
+
+def slug(full_name):
+    return full_name.replace('/', '--').lower()
+
+
 def main():
     with open('config.json') as f:
         config = json.load(f)
+    shutil.rmtree(ASSETS, ignore_errors=True)
+    os.makedirs(ASSETS)
 
     print(f'Fetching repositories for {USERNAME}...')
     own_repos = get_user_repos(USERNAME)
     by_name = {r['name']: simplify(r) for r in own_repos}
     own_stars = sum(r['stargazers_count'] for r in own_repos)
 
-    featured = sorted((by_name[n] for n in config['featured_repos'] if n in by_name),
-                      key=lambda r: r['stars'], reverse=True)
-    missing = [n for n in config['featured_repos'] if n not in by_name]
-    if missing:
-        print(f'  featured repos not found: {missing}')
-
     orgs = []
     for org in config['orgs']:
         print(f'Organization {org["login"]}...')
-        repos = [repo_info(r['repo'], USERNAME, r.get('role', ''), r.get('note', ''))
-                 for r in org['repos']]
+        repos = [repo_info(r['repo'], USERNAME, r.get('role', ''), r.get('note', ''),
+                           r.get('description')) for r in org['repos']]
         repos = sorted((r for r in repos if r), key=lambda r: r['commits'] or 0, reverse=True)
         orgs.append({**org, 'stats': org_stats(org['login'], USERNAME), 'repos': repos})
+    own_commits = search_count('commits', f'author:{USERNAME} user:{USERNAME}')
+
+    featured = [repo_info(by_name[n]['full_name'], USERNAME)
+                for n in config['featured_repos'] if n in by_name]
+    featured = sorted((r for r in featured if r), key=lambda r: r['stars'], reverse=True)
 
     other_accounts = []
     for account in config['other_accounts']:
@@ -221,23 +238,75 @@ def main():
         other_accounts.append({**account, 'public_repos': user.get('public_repos'),
                                'repos': [r for r in repos if r]})
 
-    days = config.get('recent_activity_days', 30)
-    active, releases = get_activity(USERNAME, days)
+    # Releases in the last 12 months, one row per project. The axis starts at the
+    # month of the first release in that window, so a young project does not leave
+    # most of the chart empty.
+    end = datetime.now(timezone.utc).date()
+    start = end - timedelta(days=365)
+    release_repos = {r['full_name']: r for org in orgs for r in org['repos']}
+    for full_name in config.get('release_repos', []):
+        if full_name not in release_repos:
+            info = repo_info(full_name, USERNAME)
+            if info:
+                release_repos[full_name] = info
+    rows = [(r['name'], [d for d in r['release_dates'] if start <= d <= end])
+            for r in release_repos.values()]
+    rows = sorted((r for r in rows if r[1]), key=lambda r: len(r[1]), reverse=True)
+    if rows:
+        first = min(d for _, dates in rows for d in dates)
+        if first.replace(day=1) > start:
+            start = first.replace(day=1)
+            period = f"since {start.strftime('%b %Y')}"
+        else:
+            period = 'in the last 12 months'
+
+    weeks = get_weekly_contributions(USERNAME)
+    org_by_login = {o['login']: o for o in orgs}
+    stats = {o['login']: o['stats'] for o in orgs}
+    total_public = len(own_repos) + sum(a['public_repos'] or 0 for a in other_accounts)
+    figures = {
+        'header': write_figure('header', svg.header, config['personal_info']['name'],
+                               config['personal_info']['title'], config['personal_info']['location'], [
+                                   ('Commits in Alfresco', stats['Alfresco']['commits']),
+                                   ('Commits in AlfrescoLabs', stats['AlfrescoLabs']['commits']),
+                                   (f'Releases {period}' if rows else 'Releases', sum(len(d) for _, d in rows)),
+                                   ('Public repositories', total_public)]),
+        'split': write_figure('commits-split', svg.split_bar, [
+            ('Alfresco', stats['Alfresco']['commits']),
+            ('AlfrescoLabs', stats['AlfrescoLabs']['commits']),
+            (f'{USERNAME} repositories', own_commits)]),
+        'releases': write_figure('releases', svg.releases, rows, start, end, period) if rows else None,
+        'weekly': write_figure('weekly', svg.weekly_bars, weeks) if weeks else None,
+    }
+
+    color_of = {'Alfresco': 0, 'AlfrescoLabs': 1}
+    for org in orgs:
+        for repo in org['repos']:
+            repo['card'] = write_figure(f'card-{slug(repo["full_name"])}', svg.card, repo,
+                                        color_of.get(org['login'], 2))
+    for repo in featured:
+        repo['card'] = write_figure(f'card-{slug(repo["full_name"])}', svg.card, repo, 2)
+    for account in other_accounts:
+        for repo in account['repos']:
+            repo['card'] = write_figure(f'card-{slug(repo["full_name"])}', svg.card, repo, 2)
 
     with open('template.md') as f:
         template = Template(f.read(), trim_blocks=True, lstrip_blocks=True)
 
     readme = template.render(
         config=config,
+        figures=figures,
         featured=featured,
         orgs=orgs,
+        org_by_login=org_by_login,
         other_accounts=other_accounts,
         categories=categorize_repositories(own_repos),
-        active=active[:config.get('max_recent_repos', 10)],
-        releases=releases[:8],
-        activity_days=days,
         total_repos=len(own_repos),
         own_stars=own_stars,
+        own_commits=own_commits,
+        release_rows=rows,
+        release_period=period if rows else '',
+        weeks_total=sum(c for _, c in weeks),
         last_updated=datetime.now(timezone.utc).strftime('%Y-%m-%d'),
     )
     readme = re.sub(r'\n{3,}', '\n\n', readme)
