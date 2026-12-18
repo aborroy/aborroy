@@ -1,80 +1,110 @@
-# Hi, I'm {{ config.personal_info.name }}
+{% set s = config.personal_info.social %}
+<h1 align="center">{{ config.personal_info.name }}</h1>
 
-**{{ config.personal_info.title }}**
+<p align="center"><b>{{ config.personal_info.title }}</b><br>{{ config.personal_info.location }}</p>
 
-I build AI-powered tools, semantic search pipelines, containerized architectures, and open source developer utilities. My work spans RAG systems with Spring AI and vector databases, MCP servers, Docker-based deployment tooling, and content management extensions. I also teach cryptography and cybersecurity at [Universidad San Jorge](https://usj.es) in Zaragoza.
+<p align="center">
+  <a href="https://www.docker.com/captains/"><img src="https://img.shields.io/badge/Docker-Captain-2496ED?logo=docker&logoColor=white" alt="Docker Captain"></a>
+  <a href="https://github.com/AlfrescoLabs"><img src="https://img.shields.io/badge/AlfrescoLabs-maintainer-0B9444?logo=github" alt="AlfrescoLabs"></a>
+  <a href="https://www.youtube.com/@{{ s.youtube }}"><img src="https://img.shields.io/badge/YouTube-@{{ s.youtube }}-FF0000?logo=youtube&logoColor=white" alt="YouTube"></a>
+  <a href="https://www.linkedin.com/in/{{ s.linkedin }}"><img src="https://img.shields.io/badge/LinkedIn-{{ s.linkedin }}-0A66C2?logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://{{ s.mastodon }}"><img src="https://img.shields.io/badge/Mastodon-@angelborroy-6364FF?logo=mastodon&logoColor=white" alt="Mastodon"></a>
+  <a href="https://bsky.app/profile/{{ s.bluesky }}"><img src="https://img.shields.io/badge/Bluesky-angelborroy-0285FF?logo=bluesky&logoColor=white" alt="Bluesky"></a>
+  <a href="https://x.com/{{ s.twitter }}"><img src="https://img.shields.io/badge/X-@{{ s.twitter }}-000000?logo=x&logoColor=white" alt="X"></a>
+</p>
 
-## What I Do
+I am a Developer Evangelist at [Hyland](https://www.hyland.com). I work on Alfresco Community Edition and Hyland OpenArch. I write open source tools for content management, search and RAG. I also teach cryptography and cybersecurity at [Universidad San Jorge](https://usj.es) in Zaragoza.
 
-- **AI & RAG Pipelines**: Semantic search, retrieval-augmented generation, and LLM integration with Spring AI, vector databases, and embedding models
-- **MCP Servers & Agents**: Building Model Context Protocol servers for AI-powered workflows
-- **Docker & Cloud-Native**: Containerized architectures, Kubernetes deployments, and developer tooling — [Docker Captain](https://www.docker.com/captains/) since 2020
-- **Open Source**: {{ total_repos }}+ public repositories, transform engines, search integrations, and developer utilities
-- **Teaching**: Cryptography and cybersecurity lecturer — Enigma machine implementation, CTF challenges, and hands-on workshops ([enigma-python](https://github.com/angelborroy/enigma-python))
+Most of my work is not in this account. It is in the [Alfresco](https://github.com/Alfresco) and [AlfrescoLabs](https://github.com/AlfrescoLabs) organizations. This page shows all of it.
 
-## Featured Projects
+## At a glance
 
-{% set featured_found = [] %}
-{% for repo_name in config.featured_repos %}
-  {% for cat_key, category in categories.items() %}
-    {% for repo in category.repos %}
-      {% if repo.name == repo_name %}
-        {% set _ = featured_found.append(repo) %}
-      {% endif %}
-    {% endfor %}
-  {% endfor %}
+| Where | Commits | Pull requests | Notes |
+| --- | ---: | ---: | --- |
+{% for org in orgs %}
+| [{{ org.title }}](https://github.com/{{ org.login }}) | {{ org.stats.commits if org.stats.commits is not none else "-" }} | {{ org.stats.prs if org.stats.prs is not none else "-" }}{% if org.stats.prs_merged %} ({{ org.stats.prs_merged }} merged){% endif %} | {{ org.summary }} |
+{% endfor %}
+| [{{ config.personal_info.name }}](https://github.com/aborroy) (this account) | | | {{ total_repos }} public repositories, {{ own_stars }} stars |
+{% for account in other_accounts %}
+| [{{ account.login }}](https://github.com/{{ account.login }}) | | | {{ account.public_repos }} public repositories. {{ account.summary }} |
 {% endfor %}
 
-{% for repo in featured_found %}
-- **[{{ repo.name }}]({{ repo.html_url }})** {% if repo.stargazers_count > 0 %}⭐{{ repo.stargazers_count }}{% endif %} - {{ repo.description or "No description available" }}
+<sub>Commits on default branches, counted by GitHub search. Pull requests include open ones.</sub>
+
+{% for org in orgs if org.section is not false %}
+## <img src="https://github.com/{{ org.login }}.png" width="24" alt=""> {{ org.title }}
+
+{{ org.summary }}
+
+| Project | Role | My commits | Stars | Last push |
+| --- | --- | ---: | ---: | --- |
+{% for r in org.repos %}
+| [{{ r.name }}]({{ r.html_url }}){% if r.note %}<br><sub>{{ r.note }}</sub>{% endif %} | {{ r.role }} | {{ r.commits if r.commits is not none else "-" }} | {{ r.stars }} | {{ r.pushed_at }} |
 {% endfor %}
 
-## Talks & Writing
-
-- [Blog — "Programming and So"]({{ config.personal_info.website }}) — Technical posts on Java, Docker, AI/RAG, and open source
-- [Hyland Developer Blog](https://connect.hyland.com/t5/alfresco-blog/bg-p/alfresco1blog-board) — Alfresco ecosystem articles
-- [YouTube](https://www.youtube.com/{{ config.personal_info.social.youtube }}) — Tech Talk Live sessions and tutorials
-
-## Repository Categories
-
-{% for cat_key, category in categories.items() %}
-{% if category.repos %}
-### {{ category.title }}
-
-{% for repo in category.repos[:config.max_repos_per_category|default(5)] %}
-- **[{{ repo.name }}]({{ repo.html_url }})** {% if repo.stargazers_count > 0 %}⭐{{ repo.stargazers_count }}{% endif %}{% if repo.language %} `{{ repo.language }}`{% endif %} - {{ repo.description or "No description available" }}
 {% endfor %}
-{% if category.repos|length > config.max_repos_per_category|default(5) %}
-  *...and {{ category.repos|length - config.max_repos_per_category|default(5) }} more repositories in this category*
+## Featured projects in this account
+
+| Project | Stars | What it does |
+| --- | ---: | --- |
+{% for r in featured %}
+| [{{ r.name }}]({{ r.html_url }}) | {{ r.stars }} | {{ r.description }} |
+{% endfor %}
+
+## Last {{ activity_days }} days
+
+{% if releases %}
+**Releases**
+
+{% for rel in releases %}
+- [{{ rel.repo }} {{ rel.tag }}]({{ rel.url }}) ({{ rel.date }})
+{% endfor %}
+
 {% endif %}
+{% if active %}
+**Active repositories**
+
+| Repository | Public events | Last activity |
+| --- | ---: | --- |
+{% for r in active %}
+| [{{ r.name }}](https://github.com/{{ r.name }}) | {{ r.events }} | {{ r.last }} |
+{% endfor %}
 
 {% endif %}
+## Writing and videos
+
+- [Hyland OpenArch group](https://community.hyland.com/group/26-hyland-openarch) on Hyland Community: blog posts about each release
+- [Alfresco Blog](https://community.hyland.com/categories/alfresco-blog) on Hyland Community
+- [YouTube @{{ s.youtube }}](https://www.youtube.com/@{{ s.youtube }}): demos, tutorials and Tech Talk Live sessions
+- [Programming and So]({{ config.personal_info.website }}): personal blog
+
+## Teaching and older work
+
+{% for account in other_accounts %}
+**[{{ account.login }}](https://github.com/{{ account.login }})**: {{ account.summary }}
+
+{% for r in account.repos %}
+- [{{ r.name }}]({{ r.html_url }}){% if r.language %} `{{ r.language }}`{% endif %}: {{ r.description }}
 {% endfor %}
 
-## Recent Activity
+{% endfor %}
+## All repositories in this account
 
-{% for repo in recent_activity %}
-- **[{{ repo.name }}]({{ repo.html_url }})** - {{ (repo.description or "")[:80] }}{% if (repo.description or "")|length > 80 %}...{% endif %} *(Updated: {{ repo.updated_at }})*
+{% for key, category in categories.items() %}
+<details>
+<summary><b>{{ category.title }}</b> ({{ category.repos|length }})</summary>
+
+| Project | Stars | Language | What it does |
+| --- | ---: | --- | --- |
+{% for r in category.repos %}
+| [{{ r.name }}]({{ r.html_url }}) | {{ r.stars }} | {{ r.language }} | {{ r.description }} |
 {% endfor %}
 
-## Technologies & Tools
+</details>
 
-{{ config.technologies | join(' · ') }}
+{% endfor %}
+## Technologies
 
-## Other Accounts
+{{ config.technologies | join(', ') }}
 
-More of my work lives at [angelborroy](https://github.com/angelborroy) and [angelborroy-ks](https://github.com/angelborroy-ks).
-
-## Let's Connect
-
-- **Blog**: [{{ config.personal_info.website }}]({{ config.personal_info.website }})
-- **Twitter**: [{{ config.personal_info.social.twitter }}](https://twitter.com/{{ config.personal_info.social.twitter.lstrip('@') }})
-- **LinkedIn**: [{{ config.personal_info.social.linkedin }}](https://www.linkedin.com/{{ config.personal_info.social.linkedin }})
-- **YouTube**: [{{ config.personal_info.social.youtube }}](https://www.youtube.com/{{ config.personal_info.social.youtube }})
-- **Bluesky**: [{{ config.personal_info.social.bluesky }}](https://bsky.app/profile/{{ config.personal_info.social.bluesky.lstrip('@') }})
-
----
-
-*Last updated: {{ last_updated }}*
-
-<!-- This README is automatically updated by GitHub Actions -->
+<sub>AlfrescoLabs projects are community projects, not official Hyland products. This page is built every week by a GitHub Action. Last update: {{ last_updated }}.</sub>

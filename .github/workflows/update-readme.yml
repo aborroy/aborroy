@@ -10,6 +10,7 @@ on:
     paths: 
       - 'template.md'
       - 'config.json'
+      - 'update_readme.py'
 
 jobs:
   update-readme:

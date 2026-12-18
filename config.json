@@ -1,40 +1,94 @@
 {
   "personal_info": {
     "name": "Angel Borroy",
-    "title": "Docker Captain | Java · Spring AI · RAG · Open Source | Cryptography & Cybersecurity Lecturer",
-    "location": "Spain",
+    "title": "Developer Evangelist at Hyland | Docker Captain | Cryptography and Cybersecurity Lecturer",
+    "location": "Zaragoza, Spain",
     "website": "https://angelborroy.wordpress.com/category/english/",
     "social": {
-      "twitter": "@AngelBorroy",
-      "linkedin": "in/angelborroy",
-      "youtube": "c/AngelBorroy", 
-      "bluesky": "@angelborroy.bsky.social"
+      "twitter": "AngelBorroy",
+      "linkedin": "angelborroy",
+      "youtube": "AngelBorroy",
+      "bluesky": "angelborroy.bsky.social",
+      "mastodon": "fosstodon.org/@angelborroy"
     }
   },
+  "orgs": [
+    {
+      "login": "Alfresco",
+      "title": "Alfresco",
+      "summary": "Alfresco Community Edition: deployment tools, search, security and core fixes.",
+      "repos": [
+        {"repo": "Alfresco/alfresco-docker-installer", "role": "Author and maintainer"},
+        {"repo": "Alfresco/SearchServices", "role": "Contributor"},
+        {"repo": "Alfresco/alfresco-ssl-generator", "role": "Author and maintainer"},
+        {"repo": "Alfresco/alfresco-community-repo", "role": "Contributor"},
+        {"repo": "Alfresco/acs-packaging", "role": "Contributor"},
+        {"repo": "Alfresco/docs-alfresco", "role": "Contributor"}
+      ]
+    },
+    {
+      "login": "AlfrescoLabs",
+      "title": "AlfrescoLabs",
+      "summary": "Community projects for Hyland OpenArch and Alfresco. Not official Hyland products.",
+      "repos": [
+        {"repo": "AlfrescoLabs/openarch-cli", "role": "Author", "note": "CLI for OpenArch"},
+        {"repo": "AlfrescoLabs/content-lake-app", "role": "Author", "note": "App for OpenArch"},
+        {"repo": "AlfrescoLabs/content-lake-app-deployment", "role": "Author", "note": "App for OpenArch deployment"},
+        {"repo": "AlfrescoLabs/openarch-docker-extension", "role": "Author", "note": "Docker Extension for OpenArch"},
+        {"repo": "AlfrescoLabs/openarch-benchmark", "role": "Author"},
+        {"repo": "AlfrescoLabs/spring-ai-openarch", "role": "Author"},
+        {"repo": "AlfrescoLabs/awesome-openarch", "role": "Maintainer"},
+        {"repo": "AlfrescoLabs/alfresco-addons-catalog", "role": "Maintainer"},
+        {"repo": "AlfrescoLabs/alfresco-docker-extension", "role": "Author"},
+        {"repo": "AlfrescoLabs/index-checker", "role": "Author"}
+      ]
+    },
+    {
+      "login": "Hyland",
+      "title": "Hyland",
+      "summary": "Hyland OpenArch: documentation pull requests.",
+      "section": false,
+      "repos": [
+        {"repo": "Hyland/OpenArch", "role": "Contributor"}
+      ]
+    }
+  ],
+  "other_accounts": [
+    {
+      "login": "angelborroy",
+      "summary": "Teaching material for cryptography and cybersecurity, plus older Alfresco add-ons.",
+      "repos": ["enigma-python", "custom-enigma", "feistel-cipher-python", "merkle-hash-python", "modes-of-operation", "http-tls-laboratory"]
+    },
+    {
+      "login": "angelborroy-ks",
+      "summary": "Alfresco add-ons and talk samples from 2014 to 2018.",
+      "repos": ["alfresco-summit-2014", "alfresco-deleted-content-store-cleaner", "ootb-theme-share"]
+    }
+  ],
   "featured_repos": [
     "alfresco-genai",
-    "spring-ai-summarizer",
-    "simple-alfresco-agent-mesh",
-    "alfresco-content-lake",
+    "alfresco-ubuntu-installer",
     "alf-tengine-ocr",
-    "alfresco-ubuntu-installer"
+    "alfresco-ai-framework",
+    "aiup-alfresco",
+    "simple-alfresco-agent-mesh"
   ],
   "technologies": [
     "Java",
     "Spring AI",
+    "Go",
     "Python",
-    "RAG / Vector Search",
     "Docker",
     "Kubernetes",
-    "MCP Servers",
-    "OpenSearch / Solr",
-    "Go",
-    "Shell/Bash",
-    "JavaScript / TypeScript",
-    "Ollama / vLLM",
-    "Cryptography",
-    "Alfresco / Content Management"
+    "MCP",
+    "RAG",
+    "OpenSearch",
+    "Solr",
+    "Alfresco",
+    "Hyland OpenArch",
+    "Cryptography"
   ],
-  "recent_activity_days": 90,
+  "recent_activity_days": 30,
+  "max_recent_repos": 10,
   "max_repos_per_category": 5
 }
