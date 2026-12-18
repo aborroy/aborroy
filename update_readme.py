@@ -9,6 +9,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 
@@ -208,8 +209,6 @@ def slug(full_name):
 def main():
     with open('config.json') as f:
         config = json.load(f)
-    shutil.rmtree(ASSETS, ignore_errors=True)
-    os.makedirs(ASSETS)
 
     print(f'Fetching repositories for {USERNAME}...')
     own_repos = get_user_repos(USERNAME)
@@ -261,6 +260,18 @@ def main():
             period = 'in the last 12 months'
 
     weeks = get_weekly_contributions(USERNAME)
+
+    # Stop before writing anything when the API returned partial data (rate limits,
+    # access errors). The job then fails and the previous README stays online.
+    problems = [f'{o["login"]} {k}' for o in orgs for k, v in o['stats'].items() if v is None]
+    if own_commits is None:
+        problems.append('own commits')
+    if not weeks:
+        problems.append('weekly contributions')
+    if problems:
+        sys.exit(f'Incomplete data, README not changed: {", ".join(problems)}')
+    shutil.rmtree(ASSETS, ignore_errors=True)
+    os.makedirs(ASSETS)
     org_by_login = {o['login']: o for o in orgs}
     stats = {o['login']: o['stats'] for o in orgs}
     total_public = len(own_repos) + sum(a['public_repos'] or 0 for a in other_accounts)
