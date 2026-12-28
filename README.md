@@ -12,11 +12,11 @@ I am a Developer Evangelist at [Hyland](https://www.hyland.com) and a [Docker Ca
 
 Most of my code is not in this account. It is in the [Alfresco](https://github.com/Alfresco) and [AlfrescoLabs](https://github.com/AlfrescoLabs) organizations. This page brings it together.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/weekly-dark.svg"><img src="assets/weekly-light.svg" alt="1972 contributions in the last 12 months" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/weekly-dark.svg"><img src="assets/weekly-light.svg" alt="1932 contributions in the last 12 months" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/releases-dark.svg"><img src="assets/releases-light.svg" alt="Releases since Nov 2026: openarch-app, openarch-cli, openarch-docker-extension, openarch-benchmark, spring-ai-openarch, alfresco-ssl-generator, openarch-docs" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/commits-split-dark.svg"><img src="assets/commits-split-light.svg" alt="Commits: Alfresco 594, AlfrescoLabs 1482, Angel Borroy 1281" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/commits-split-dark.svg"><img src="assets/commits-split-light.svg" alt="Commits: Alfresco 594, AlfrescoLabs 1486, Angel Borroy 1281" width="100%"></picture>
 
 ## <img src="https://github.com/Alfresco.png" width="24" alt=""> Alfresco
 
@@ -131,4 +131,4 @@ I also send documentation pull requests to [Hyland/OpenArch](https://github.com/
 
 <sub>Technologies: Java, Spring AI, Go, Python, Docker, Kubernetes, MCP, RAG, OpenSearch, Solr, Alfresco, Hyland OpenArch, Cryptography.</sub>
 
-<sub>Commits count the default branch of each repository. AlfrescoLabs projects are community projects, not official Hyland products. A GitHub Action builds this page every week. Last update: 2026-12-21.</sub>
+<sub>Commits count the default branch of each repository. AlfrescoLabs projects are community projects, not official Hyland products. A GitHub Action builds this page every week. Last update: 2026-12-28.</sub>
